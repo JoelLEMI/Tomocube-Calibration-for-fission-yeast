@@ -15,7 +15,7 @@ so the RI difference between a cell and its medium falls linearly with the BSA c
 ## Experiment
 
 - *S. pombe* wild type (972), grown in YES at 25 °C, exponential phase; glass-bottom ibidi chamber.
-- Tomocube holotomography at the MBL (Woods Hole), July 2025. Medium-RI setting 1.333.
+- Tomocube holotomography. Medium-RI setting 1.333.
 - YES + BSA at 0, 50, 100 and 181 mg/mL; 3 fields of view each (images 1–3, 4–6, 7–9, 10–12).
 - HT3D stacks: 78 slices of 1058 × 1058 pixels, 0.155 µm pixels, 0.801 µm z step, values = RI × 10,000.
 
