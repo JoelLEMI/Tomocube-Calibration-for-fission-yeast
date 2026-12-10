@@ -1,0 +1,18 @@
+# Python environment (rebuild with: uv sync)
+.venv/
+__pycache__/
+
+# macOS
+.DS_Store
+
+# Notes for Claude Code (local only)
+CLAUDE.md
+
+# Images: only the example stack and the label images are kept
+*.tif
+*.tiff
+!Images/*.tiff
+!Data/labels/*.tif
+
+# One picture per cell (made by bsa_cells.py): too many for git
+Figures/cells/

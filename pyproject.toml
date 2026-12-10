@@ -1,0 +1,13 @@
+[project]
+name = "tomocube-calibration-for-fission-yeast"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "cellpose>=3.1,<4",
+    "matplotlib>=3.11.2",
+    "napari-tiff>=0.1.6",
+    "napari[pyqt6]>=0.10.0",
+    "scikit-image>=0.26.0",
+    "shapely>=2.2.0",
+    "tifffile>=2026.4.11",
+]
