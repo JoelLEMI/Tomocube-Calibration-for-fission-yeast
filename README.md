@@ -91,10 +91,8 @@ example image alone gives the same values for image 1 as the full run.
 ## Limits
 
 - About a third of the cells are cut in two by the segmentation and removed by the corner filter, so
-  long cells are under-represented.
-- No fluorescence marker: dividing cells cannot be excluded.
+  long cells (probably dividing) are under-represented.
 - A few very bright cells (probably dead) are kept; medians limit their effect.
-- The osmotic effect of BSA on the cells is ignored.
 - The effective dn/dc applies to objects of the size of yeast cells imaged with these settings.
 
 ## Credits
