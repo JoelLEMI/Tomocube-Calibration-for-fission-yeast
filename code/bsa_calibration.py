@@ -36,7 +36,7 @@ RESULTS = (Path(sys.argv[1]) if len(sys.argv) > 1
 DATA = RESULTS / "Data"
 FIGURES = RESULTS / "Figures"
 
-MEASURE = "delta_n_volume"     # main measure: middle plane, volume-weighted
+MEASURE = "delta_n_line"       # main measure: middle-line profile (median over 1.6 µm across)
 ALL_MEASURES = {"delta_n_volume": "middle plane, volume-weighted",
                 "delta_n_area": "middle plane, mean over outline",
                 "delta_n_core": "middle plane, >= 0.6 µm inside outline",

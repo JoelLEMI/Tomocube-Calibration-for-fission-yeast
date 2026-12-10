@@ -61,9 +61,14 @@ example image alone gives the same values for image 1 as the full run.
 5. **Middle plane of each cell**: the HT3D slice with the highest mean RI inside the cell outline.
    Δn = RI(cell) − RI(medium), with the medium = median RI of pixels more than 2 µm from any object
    in the same slice (all segmented cells, edge cells included, and every bright pixel of the MIP,
-   so that missed cells and debris are not counted as medium). Four measures: volume-weighted mean (rod model, main measure), mean over the
-   outline, mean ≥ 0.6 µm inside the outline, and mean of the middle-line profile (median over
-   1.6 µm across the line).
+   so that missed cells and debris are not counted as medium). Four measures:
+   - **middle-line profile (main measure)**: RI sampled at 50 points along the middle line, each the
+     median over 1.6 µm across the line, then averaged; it uses only the center of the cell and
+     avoids the blurred edges;
+   - volume-weighted mean over the outline (rod model: each pixel weighted by the cell thickness
+     above it);
+   - mean over the outline;
+   - mean ≥ 0.6 µm inside the outline.
 6. **Calibration**: linear fit of the median Δn of each image against the BSA concentration.
    95% confidence intervals by bootstrap over the images (resampled within each concentration,
    2,000 times).
@@ -74,18 +79,20 @@ example image alone gives the same values for image 1 as the full run.
 
 | Measure | Effective dn/dc (mL/g) | Cell dry-mass density (mg/mL) | Density if dn/dc = 0.185 |
 |---|---|---|---|
-| **Middle plane, volume-weighted** | **0.083** (0.081–0.085) | **304** (299–309) | 136 |
+| **Middle-line profile** | **0.089** (0.087–0.090) | **282** (279–285) | 135 |
+| Middle plane, volume-weighted | 0.083 | 304 | 136 |
 | Middle plane, mean over outline | 0.077 | 316 | 131 |
 | Middle plane, ≥ 0.6 µm inside outline | 0.090 | 290 | 141 |
-| Middle-line profile | 0.089 | 282 | 135 |
 
-- The Tomocube reports RI differences about **2.2× smaller** than expected from the dn/dc of proteins
-  (0.083 instead of 0.185 mL/g): it recovers about 45% of the cells' RI contrast.
-- After calibration, the dry-mass density of the cells is **about 300 mg/mL**, close to the 282 mg/mL
-  measured by Odermatt et al. 2021 with quantitative phase imaging.
-- The density of each cell, C_BSA + Δn / 0.083, is about the same in all four conditions
-  (medians 294–312 mg/mL), as expected if BSA does not change the cells.
-- For this instrument and these settings: **C (mg/mL) = Δn / 0.083 × 1000**.
+- The Tomocube reports RI differences about **2.1× smaller** than expected from the dn/dc of proteins
+  (0.089 instead of 0.185 mL/g): it recovers about 48% of the cells' RI contrast.
+- After calibration, the dry-mass density of the cells is **282 mg/mL**, the same as the 282 ± 16 mg/mL
+  measured by Odermatt et al. 2021 with quantitative phase imaging. The four measures give
+  282–316 mg/mL: the x-intercept hardly depends on the measure, only the effective dn/dc does.
+- The density of each cell, C_BSA + Δn / 0.089, is about the same in all four conditions
+  (medians 273–289 mg/mL), as expected if BSA does not change the cells.
+- For this instrument and these settings, with RI measured along the middle line:
+  **C (mg/mL) = Δn / 0.089 × 1000**.
 
 ![Calibration](Figures/BSA_calibration.png)
 
