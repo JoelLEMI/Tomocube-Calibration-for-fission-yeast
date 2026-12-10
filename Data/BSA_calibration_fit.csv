@@ -1,5 +1,5 @@
 measure,description,dn_dc_effective_mL_g,dn_dc_CI95,cell_density_mg_mL,cell_density_CI95,delta_n_at_0_BSA,density_with_dn_dc_0.185_mg_mL,measured_over_literature_dn_dc
-delta_n_volume,"middle plane, volume-weighted",0.0828,0.0805-0.0851,303.7,299-309,0.02514,135.9,0.447
-delta_n_area,"middle plane, mean over outline",0.0768,0.0743-0.0794,315.8,310-322,0.02424,131.0,0.415
-delta_n_core,"middle plane, >= 0.6 µm inside outline",0.0899,0.0875-0.0921,290.0,286-295,0.02608,141.0,0.486
-delta_n_line,middle-line profile (median over 1.6 µm),0.0882,0.0862-0.0898,282.0,279-285,0.02488,134.5,0.477
+delta_n_volume,"middle plane, volume-weighted",0.0829,0.0805-0.0852,303.8,299-309,0.02518,136.1,0.448
+delta_n_area,"middle plane, mean over outline",0.0768,0.0743-0.0796,316.3,310-323,0.02427,131.2,0.415
+delta_n_core,"middle plane, >= 0.6 µm inside outline",0.0902,0.0880-0.0923,289.9,286-295,0.02614,141.3,0.488
+delta_n_line,middle-line profile (median over 1.6 µm),0.0887,0.0868-0.0903,281.5,279-285,0.02497,135.0,0.48

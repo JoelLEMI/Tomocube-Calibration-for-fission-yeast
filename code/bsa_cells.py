@@ -25,7 +25,10 @@ For each image:
                   model), i.e. an estimate of the mean over the cell volume
    - RI_core:     mean over pixels >= CORE_UM inside the outline (no edge blur)
    - RI_line:     mean of the middle-line profile (median over 1.6 um across)
-   n_medium = median RI of the pixels > 2 um from any cell, in the same plane.
+   n_medium = median RI of the pixels > 2 um from any object, in the same plane.
+   "Objects" are all Cellpose cells (edge cells included) and every bright
+   pixel of the MIP (Otsu threshold), so that cells Cellpose missed and
+   debris are not counted as medium.
 
 Run from the repository folder:
     uv run python code/bsa_cells.py                      # images in Images/
@@ -48,6 +51,7 @@ import numpy as np
 import tifffile
 from cellpose import models
 from scipy import ndimage
+from skimage.filters import threshold_otsu
 from skimage.measure import regionprops
 from skimage.segmentation import find_boundaries
 
@@ -229,11 +233,13 @@ def process(path, model):
     labels, _, _ = model.eval(mip.astype(np.float32), channels=[0, 0],
                               diameter=CELL_DIAMETER_UM / pixel_size,
                               invert=True, niter=2000)
+    # Medium: far from every object, edge cells and missed cells included.
+    objects = (labels > 0) | (mip > threshold_otsu(mip))
+    far = BACKGROUND_DISTANCE_UM / pixel_size
+    outside = ndimage.distance_transform_edt(~objects) > far
+
     labels = tt.remove_edge_cells(labels, mip, pixel_size)
     shapes = {s["cell"]: s for s in tt.measure_cells(labels, pixel_size)}
-
-    far = BACKGROUND_DISTANCE_UM / pixel_size
-    outside = ndimage.distance_transform_edt(labels == 0) > far
     medium_3d = np.median(ht3d[field_plane][outside])
 
     cell_folder = FIGURES_OUT / "cells" / f"S{number:03d}"

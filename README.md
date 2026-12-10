@@ -59,8 +59,9 @@ example image alone gives the same values for image 1 as the full run.
 4. **Tilt filter**: height of the cell along its middle line in HT3D (center of the upper half of the
    axial RI profile), straight-line fit; cells whose ends differ by more than 1.5 µm are excluded.
 5. **Middle plane of each cell**: the HT3D slice with the highest mean RI inside the cell outline.
-   Δn = RI(cell) − RI(medium), with the medium = median RI of pixels more than 2 µm from any cell in
-   the same slice. Four measures: volume-weighted mean (rod model, main measure), mean over the
+   Δn = RI(cell) − RI(medium), with the medium = median RI of pixels more than 2 µm from any object
+   in the same slice (all segmented cells, edge cells included, and every bright pixel of the MIP,
+   so that missed cells and debris are not counted as medium). Four measures: volume-weighted mean (rod model, main measure), mean over the
    outline, mean ≥ 0.6 µm inside the outline, and mean of the middle-line profile (median over
    1.6 µm across the line).
 6. **Calibration**: linear fit of the median Δn of each image against the BSA concentration.
@@ -76,7 +77,7 @@ example image alone gives the same values for image 1 as the full run.
 | **Middle plane, volume-weighted** | **0.083** (0.081–0.085) | **304** (299–309) | 136 |
 | Middle plane, mean over outline | 0.077 | 316 | 131 |
 | Middle plane, ≥ 0.6 µm inside outline | 0.090 | 290 | 141 |
-| Middle-line profile | 0.088 | 282 | 135 |
+| Middle-line profile | 0.089 | 282 | 135 |
 
 - The Tomocube reports RI differences about **2.2× smaller** than expected from the dn/dc of proteins
   (0.083 instead of 0.185 mL/g): it recovers about 45% of the cells' RI contrast.
