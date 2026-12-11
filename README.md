@@ -1,4 +1,4 @@
-# Tomocube calibration for fission yeast
+# Tomocube (HT-X1) calibration for fission yeast
 
 Calibration of refractive-index (RI) measurements from a Tomocube holotomographic microscope with
 bovine serum albumin (BSA), to obtain the dry-mass density of fission yeast cells.
